@@ -6,6 +6,7 @@
 genrule {
     name: "gen-bootanimation.zip",
     tools: [
+        "mogrify",
         "soong_zip",
     ],
     tool_files: [
@@ -24,12 +25,13 @@ genrule {
             soong_config_variable("lineage_bootanimation", "prebuilt_file"),
             soong_config_variable("lineage_bootanimation", "width"),
             soong_config_variable("lineage_bootanimation", "height"),
+            soong_config_variable("lineage_bootanimation", "half_res"),
         ), {
         // Copy a prebuilt bootanimation zip if provided
-        (any @ prebuilt_file, any @ width, any @ height):
+        (any @ prebuilt_file, any @ width, any @ height, any @ half_res):
             "cp ../../../../../" + prebuilt_file + " $(out)",
         // Otherwise, generate from prebuilts
-        (default, any @ width, any @ height):
+        (default, any @ width, any @ height, any @ half_res):
             "bash $(location gen-bootanimation.sh)"
             + " $(out)"
             + " $(genDir)"
@@ -41,7 +43,9 @@ genrule {
             + " " + width
             + " " + height
             + " 30"
-            + " $(location soong_zip)",
+            + " $(location soong_zip)"
+            + " $(location mogrify)"
+            + " " + half_res,
     }),
 }
 
