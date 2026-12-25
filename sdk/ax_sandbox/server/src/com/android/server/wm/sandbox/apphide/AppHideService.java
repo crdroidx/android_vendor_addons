@@ -31,7 +31,7 @@ public class AppHideService {
         mRepository = repository;
         mNotificationController = notificationController;
         if (mNotificationController != null) {
-            mNotificationController.setPackageHiddenChecker((pkg) -> mRepository.isPackageHidden(pkg, 0));
+            mNotificationController.setPackageHiddenChecker(mRepository::isPackageHidden);
         }
         sInstance = this;
     }
@@ -89,8 +89,8 @@ public class AppHideService {
         if (mNotificationController != null) mNotificationController.onHiddenNotificationRemoved(key);
     }
 
-    public void clearNotificationsForPackage(String packageName) {
-        if (mNotificationController != null) mNotificationController.clearNotificationsForPackage(packageName);
+    public void clearNotificationsForPackage(String packageName, int userId) {
+        if (mNotificationController != null) mNotificationController.clearNotificationsForPackage(packageName, userId);
     }
 
     public boolean isPackageLockable(String packageName, int userId) {

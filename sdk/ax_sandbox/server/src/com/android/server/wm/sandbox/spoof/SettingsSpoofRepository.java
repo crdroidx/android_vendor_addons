@@ -90,6 +90,13 @@ public class SettingsSpoofRepository {
         return changed;
     }
 
+    public void clearPackage(String packageName, int userId) {
+        if (TextUtils.isEmpty(packageName)) return;
+        if (mSpoofSettingsMap.remove(toKey(packageName, userId)) != null) {
+            scheduleSave();
+        }
+    }
+
     public List<String> getEnabledSpoofSettings(String packageName, int userId) {
         if (TextUtils.isEmpty(packageName)) return Collections.emptyList();
         Set<String> settings = mSpoofSettingsMap.get(toKey(packageName, userId));

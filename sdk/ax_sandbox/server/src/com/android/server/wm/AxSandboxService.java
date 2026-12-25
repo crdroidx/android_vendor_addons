@@ -63,21 +63,23 @@ public final class AxSandboxService extends SystemService {
             int userId = uid >= 0 ? UserHandle.getUserId(uid) : 0;
             boolean removedForAll = intent.getBooleanExtra(Intent.EXTRA_REMOVED_FOR_ALL_USERS, false);
 
-            mAppLockService.cleanupPackage(packageName, userId);
-            mAppHideService.setPackageHidden(packageName, false, userId);
-            mIsolationService.removeSandboxedPackage(packageName, userId);
-            mIsolationService.setRestrictedGids(packageName, null, userId);
-            mIsolationService.setSandboxDataIsolationEnabled(packageName, false, userId);
+            cleanupPackage(packageName, userId);
             if (removedForAll || userId == 0) {
-                mAppLockService.cleanupPackage(packageName, 999);
-                mAppHideService.setPackageHidden(packageName, false, 999);
-                mIsolationService.removeSandboxedPackage(packageName, 999);
-                mIsolationService.setRestrictedGids(packageName, null, 999);
-                mIsolationService.setSandboxDataIsolationEnabled(packageName, false, 999);
+                cleanupPackage(packageName, 999);
             }
-            mAppHideService.clearNotificationsForPackage(packageName);
         }
     };
+
+    private void cleanupPackage(String packageName, int userId) {
+        mAppLockService.cleanupPackage(packageName, userId);
+        mAppHideService.setPackageHidden(packageName, false, userId);
+        mAppHideService.setPackageHiddenFromLauncher(packageName, false, userId);
+        mAppHideService.clearNotificationsForPackage(packageName, userId);
+        mIsolationService.removeSandboxedPackage(packageName, userId);
+        mIsolationService.setRestrictedGids(packageName, null, userId);
+        mIsolationService.setSandboxDataIsolationEnabled(packageName, false, userId);
+        mSpoofService.clearPackage(packageName, userId);
+    }
 
     private static volatile AxSandboxService sInstance;
 

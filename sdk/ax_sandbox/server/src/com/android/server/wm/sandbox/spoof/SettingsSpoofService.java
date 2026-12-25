@@ -46,6 +46,10 @@ public class SettingsSpoofService {
         mRepository.setSpoofSettingEnabled(packageName, settingKey, enabled, userId);
     }
 
+    public void clearPackage(String packageName, int userId) {
+        mRepository.clearPackage(packageName, userId);
+    }
+
     public List<String> getEnabledSpoofSettings(String packageName, int userId) {
         return mRepository.getEnabledSpoofSettings(packageName, userId);
     }
