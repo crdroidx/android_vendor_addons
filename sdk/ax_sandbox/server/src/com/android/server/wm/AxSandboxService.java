@@ -64,7 +64,8 @@ public final class AxSandboxService extends SystemService {
             boolean removedForAll = intent.getBooleanExtra(Intent.EXTRA_REMOVED_FOR_ALL_USERS, false);
 
             cleanupPackage(packageName, userId);
-            if (removedForAll || userId == 0) {
+            // The clone user gets no broadcast of its own while it is stopped
+            if (removedForAll && userId != 999) {
                 cleanupPackage(packageName, 999);
             }
         }
